@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Mental Health Predictor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="site-header">
+      <p class="eyebrow">Wellbeing Analytics</p>
+      <h1>Student Mental Health Predictor</h1>
+      <p class="subtitle">
+        AI-powered mental health score prediction based on student lifestyle and social media habits.
+      </p>
+    </header>
+
+    <main class="layout">
+      <!-- FORM COLUMN -->
+      <form id="predictForm" class="form-column" novalidate>
+
+        <section class="card" data-section="personal">
+          <h2><span class="glyph" aria-hidden="true">&#9680;</span>Personal Information</h2>
+          <div class="field-grid">
+
+            <div class="field">
+              <label for="age">Age</label>
+              <input type="number" id="age" name="age" min="10" max="100" step="1" placeholder="e.g. 21" required />
+              <span class="field-hint">Between 10 and 100</span>
+              <span class="field-error" id="err-age"></span>
+            </div>
+
+            <div class="field">
+              <label for="gender">Gender</label>
+              <select id="gender" name="gender" required>
+                <option value="" disabled selected>Select gender</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+              </select>
+              <span class="field-error" id="err-gender"></span>
+            </div>
+
+            <div class="field">
+              <label for="country">Country</label>
+              <select id="country" name="country" required>
+                <option value="" disabled selected>Select country</option>
+                <option value="India">India</option>
+                <option value="USA">USA</option>
+                <option value="Canada">Canada</option>
+                <option value="Australia">Australia</option>
+                <option value="UK">UK</option>
+                <option value="Germany">Germany</option>
+                <option value="Mexico">Mexico</option>
+                <option value="Turkey">Turkey</option>
+                <option value="France">France</option>
+                <option value="Other">Other</option>
+                <option value="__custom__">Other (type my country)&hellip;</option>
+              </select>
+              <input type="text" id="countryOther" name="countryOther" placeholder="Enter your country" hidden />
+              <span class="field-error" id="err-country"></span>
+            </div>
+
+            <div class="field">
+              <label for="academic_level">Academic Level</label>
+              <select id="academic_level" name="academic_level" required>
+                <option value="" disabled selected>Select level</option>
+                <option value="High School">High School</option>
+                <option value="Undergraduate">Undergraduate</option>
+                <option value="Graduate">Graduate</option>
+              </select>
+              <span class="field-error" id="err-academic_level"></span>
+            </div>
+
+          </div>
+        </section>
+
+        <section class="card" data-section="social">
+          <h2><span class="glyph" aria-hidden="true">&#9681;</span>Social Media Usage</h2>
+          <div class="field-grid">
+
+            <div class="field">
+              <label for="most_used_platform">Most Used Platform</label>
+              <select id="most_used_platform" name="most_used_platform" required>
+                <option value="" disabled selected>Select platform</option>
+                <option>Facebook</option>
+                <option>LinkedIn</option>
+                <option>Instagram</option>
+                <option>Snapchat</option>
+                <option>Twitter</option>
+                <option>YouTube</option>
+                <option>TikTok</option>
+                <option>LINE</option>
+                <option>KakaoTalk</option>
+                <option>VKontakte</option>
+                <option>WhatsApp</option>
+                <option>WeChat</option>
+              </select>
+              <span class="field-error" id="err-most_used_platform"></span>
+            </div>
+
+            <div class="field">
+              <label for="purpose_of_use">Purpose of Use</label>
+              <select id="purpose_of_use" name="purpose_of_use" required>
+                <option value="" disabled selected>Select purpose</option>
+                <option>Networking</option>
+                <option>Education</option>
+                <option>Entertainment</option>
+                <option>News</option>
+              </select>
+              <span class="field-error" id="err-purpose_of_use"></span>
+            </div>
+
+            <div class="field">
+              <label for="avg_daily_usage_hours">Average Daily Usage (hours)</label>
+              <input type="number" id="avg_daily_usage_hours" name="avg_daily_usage_hours" min="0" max="24" step="0.25" placeholder="e.g. 4.5" required />
+              <span class="field-hint">Between 0 and 24, decimals allowed</span>
+              <span class="field-error" id="err-avg_daily_usage_hours"></span>
+            </div>
+
+            <div class="field">
+              <label for="daily_unlocks">Daily Phone Unlocks</label>
+              <input type="number" id="daily_unlocks" name="daily_unlocks" min="0" step="1" placeholder="e.g. 60" required />
+              <span class="field-hint">0 or more</span>
+              <span class="field-error" id="err-daily_unlocks"></span>
+            </div>
+
+          </div>
+        </section>
+
+        <section class="card" data-section="lifestyle">
+          <h2><span class="glyph" aria-hidden="true">&#9682;</span>Lifestyle &amp; Wellbeing</h2>
+          <div class="field-grid">
+
+            <div class="field">
+              <label for="study_hours">Study Hours (per day)</label>
+              <input type="number" id="study_hours" name="study_hours" min="0" max="24" step="0.25" placeholder="e.g. 3" required />
+              <span class="field-hint">Between 0 and 24, decimals allowed</span>
+              <span class="field-error" id="err-study_hours"></span>
+            </div>
+
+            <div class="field">
+              <label for="physical_activity_hours">Physical Activity (hours/day)</label>
+              <input type="number" id="physical_activity_hours" name="physical_activity_hours" min="0" max="24" step="0.25" placeholder="e.g. 1" required />
+              <span class="field-hint">Between 0 and 24, decimals allowed</span>
+              <span class="field-error" id="err-physical_activity_hours"></span>
+            </div>
+
+            <div class="field">
+              <label for="sleep_hours_per_night">Sleep (hours/night)</label>
+              <input type="number" id="sleep_hours_per_night" name="sleep_hours_per_night" min="0" max="24" step="0.25" placeholder="e.g. 7" required />
+              <span class="field-hint">Between 0 and 24, decimals allowed</span>
+              <span class="field-error" id="err-sleep_hours_per_night"></span>
+            </div>
+
+            <div class="field">
+              <label id="stress-label">Stress Level</label>
+              <div class="pill-group" role="radiogroup" aria-labelledby="stress-label" id="stress_level_group">
+                <input type="radio" id="stress-low" name="stress_level" value="Low" />
+                <label for="stress-low" class="pill">Low</label>
+
+                <input type="radio" id="stress-medium" name="stress_level" value="Medium" />
+                <label for="stress-medium" class="pill">Medium</label>
+
+                <input type="radio" id="stress-high" name="stress_level" value="High" />
+                <label for="stress-high" class="pill">High</label>
+
+                <input type="radio" id="stress-veryhigh" name="stress_level" value="Very High" />
+                <label for="stress-veryhigh" class="pill">Very High</label>
+              </div>
+              <span class="field-error" id="err-stress_level"></span>
+            </div>
+
+          </div>
+        </section>
+
+        <div id="errorBox" class="error-box" role="alert" hidden></div>
+
+        <div class="actions">
+          <button type="submit" id="predictBtn" class="btn-primary">
+            <span class="btn-label">Predict Mental Health Score</span>
+            <span class="btn-spinner" hidden aria-hidden="true"></span>
+          </button>
+          <button type="button" id="resetBtn" class="btn-secondary">Reset Form</button>
+        </div>
+      </form>
+
+      <!-- SNAPSHOT / RESULT COLUMN -->
+      <aside class="snapshot-column">
+        <div class="snapshot-card">
+          <h3>Live Snapshot</h3>
+          <ul id="snapshotList" class="snapshot-list">
+            <li class="snapshot-empty">Fill in the form to see your entries here.</li>
+          </ul>
+        </div>
+
+        <div id="resultCard" class="result-card" hidden>
+          <h3>Your Predicted Mental Health Score</h3>
+
+          <div class="gauge-wrap">
+            <svg id="gaugeSvg" viewBox="0 0 240 132" class="gauge" role="img" aria-labelledby="gaugeDesc">
+              <desc id="gaugeDesc">Semicircular gauge showing the predicted mental health score</desc>
+              <path class="gauge-track" d="M 20 120 A 100 100 0 0 1 220 120" />
+              <path id="gaugeArc" class="gauge-arc" d="M 20 120 A 100 100 0 0 1 220 120" />
+              <line id="gaugeNeedle" class="gauge-needle" x1="120" y1="120" x2="120" y2="30" />
+              <circle cx="120" cy="120" r="7" class="gauge-hub" />
+            </svg>
+            <div class="gauge-readout">
+              <span class="gauge-value" id="gaugeValue">&mdash;</span>
+              <span class="gauge-scale">/ 10</span>
+            </div>
+            <p class="gauge-label" id="gaugeLabel"></p>
+          </div>
+
+          <p class="result-note">
+            This score is an AI-generated prediction based on the information provided. It is not a medical diagnosis.
+          </p>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
