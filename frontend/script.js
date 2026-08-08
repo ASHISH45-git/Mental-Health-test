@@ -3,7 +3,7 @@
 /* =========================================================
    Config
    ========================================================= */
-const API_URL = 'http://127.0.0.1:8000/predict';
+const API_URL = 'https://mental-health-test-5gut.onrender.com';
 const MAX_SCORE = 10; // the backend returns a score out of 10
 
 // Field labels used in the "Live Snapshot" panel
